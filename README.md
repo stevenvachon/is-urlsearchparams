@@ -1,42 +1,47 @@
-# is-urlsearchparams [![NPM Version][npm-image]][npm-url] ![File Size][filesize-image] [![Build Status][travis-image]][travis-url] [![Dependency Monitor][greenkeeper-image]][greenkeeper-url]
+# is-urlsearchparams [![NPM Version][npm-image]][npm-url] ![File Size][filesize-image] ![Build Status][ghactions-image] [![Coverage Status][codecov-image]][codecov-url]
 
-> Determines whether a value is a [`URLSearchParams`](https://mdn.io/URLSearchParams) instance.
-
+> Determine whether a value is a [`URLSearchParams`](https://mdn.io/URLSearchParams) instance.
 
 Works cross-realm/iframe and despite `Symbol.toStringTag`.
 
+> [!NOTE]
+>
+> If you need to support older versions of Node.js (going back to `8.x`), use `1.x` of this package.
 
-## Installation
+## Install
 
-[Node.js](https://nodejs.org) `>= 8` is required. To install, type this at the command line:
 ```shell
 npm install is-urlsearchparams
 ```
 
-
 ## Usage
 
-```js
-const isURLSearchParams = require('is-urlsearchparams');
+### Strict
 
-isURLSearchParams('param=value');  //-> false
-isURLSearchParams(new URLSearchParams('param=value'));  //-> true
+The standard.
+
+```js
+import isURLSearchParams from 'is-urlsearchparams';
+
+isURLSearchParams('param=value'); //-> false
+isURLSearchParams(new URLSearchParams('param=value')); //-> true
 ```
 
-Optionally, acceptance can be extended to incomplete `URLSearchParams` implementations that lack `entries`, `sort` and `values` methods (which are common in many modern web browsers):
+### Lenient
+
+Acceptance can be extended to incomplete `URLSearchParams` implementations that lack `entries`, `sort` and `values` methods (which is common with web browsers from 2021):
+
 ```js
-const params = new URLSearchParams('param=value');
+import isURLSearchParams from 'is-urlsearchparams/lenient';
 
-console.log(params.sort);  //-> undefined
+console.log(params.sort); //-> undefined
 
-isURLSearchParams.lenient(params);  //-> true
+isURLSearchParams(params); //-> true
 ```
 
-
-[npm-image]: https://img.shields.io/npm/v/is-urlsearchparams.svg
+[npm-image]: https://img.shields.io/npm/v/is-urlsearchparams
 [npm-url]: https://npmjs.com/package/is-urlsearchparams
-[filesize-image]: https://img.shields.io/badge/bundle-3kB%20gzipped-blue.svg
-[travis-image]: https://img.shields.io/travis/stevenvachon/is-urlsearchparams.svg
-[travis-url]: https://travis-ci.org/stevenvachon/is-urlsearchparams
-[greenkeeper-image]: https://badges.greenkeeper.io/stevenvachon/is-urlsearchparams.svg
-[greenkeeper-url]: https://greenkeeper.io/
+[filesize-image]: https://img.shields.io/badge/bundle-731B%20gzipped-blue.svg
+[ghactions-image]: https://img.shields.io/github/actions/workflow/status/stevenvachon/is-urlsearchparams/test.yml
+[codecov-image]: https://img.shields.io/codecov/c/github/stevenvachon/is-urlsearchparams
+[codecov-url]: https://app.codecov.io/github/stevenvachon/is-urlsearchparams
