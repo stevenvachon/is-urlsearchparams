@@ -1,4 +1,5 @@
-# is-urlsearchparams [![NPM Version][npm-image]][npm-url] ![File Size][filesize-image] [![Build Status][travis-image]][travis-url] [![Dependency Monitor][greenkeeper-image]][greenkeeper-url]
+# is-urlsearchparams [![NPM Version][npm-image]][npm-url] ![Build Status][ghactions-image] [![Coverage Status][codecov-image]][codecov-url]
+
 
 > Determines whether a value is a [`URLSearchParams`](https://mdn.io/URLSearchParams) instance.
 
@@ -19,24 +20,23 @@ npm install is-urlsearchparams
 ```js
 const isURLSearchParams = require('is-urlsearchparams');
 
-isURLSearchParams('param=value');  //-> false
-isURLSearchParams(new URLSearchParams('param=value'));  //-> true
+isURLSearchParams('param=value'); //-> false
+isURLSearchParams(new URLSearchParams('param=value')); //-> true
 ```
 
 Optionally, acceptance can be extended to incomplete `URLSearchParams` implementations that lack `entries`, `sort` and `values` methods (which are common in many modern web browsers):
 ```js
 const params = new URLSearchParams('param=value');
 
-console.log(params.sort);  //-> undefined
+console.log(params.sort); //-> undefined
 
-isURLSearchParams.lenient(params);  //-> true
+isURLSearchParams.lenient(params); //-> true
 ```
 
 
-[npm-image]: https://img.shields.io/npm/v/is-urlsearchparams.svg
-[npm-url]: https://npmjs.com/package/is-urlsearchparams
-[filesize-image]: https://img.shields.io/badge/bundle-3kB%20gzipped-blue.svg
-[travis-image]: https://img.shields.io/travis/stevenvachon/is-urlsearchparams.svg
-[travis-url]: https://travis-ci.org/stevenvachon/is-urlsearchparams
-[greenkeeper-image]: https://badges.greenkeeper.io/stevenvachon/is-urlsearchparams.svg
-[greenkeeper-url]: https://greenkeeper.io/
+[npm-image]: https://img.shields.io/npm/v/is-urlsearchparams
+[npm-url]: https://npmjs.com/is-urlsearchparams
+[ghactions-image]: https://img.shields.io/github/actions/workflow/status/stevenvachon/is-urlsearchparams/test.yml?branch=1.x.x
+[codecov-image]: https://img.shields.io/codecov/c/github/stevenvachon/is-urlsearchparams/1.x.x
+[codecov-url]: https://app.codecov.io/github/stevenvachon/is-urlsearchparams/tree/1.x.x
+

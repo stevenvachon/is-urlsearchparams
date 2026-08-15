@@ -18,7 +18,6 @@
     "babelify": "^10.0.0",
     "browserify": "^16.2.3",
     "chai": "^4.2.0",
-    "coveralls": "^3.0.3",
     "decache": "^4.5.1",
     "gzip-size-cli": "^3.0.0",
     "incomplete-symbol": "^1.0.0",
@@ -32,8 +31,7 @@
     "node": ">= 8"
   },
   "scripts": {
-    "ci": "npm test && nyc report --reporter=text-lcov | coveralls",
-    "posttest": "nyc report --reporter=text-summary --reporter=html && browserify lib --global-transform [ babelify --presets [ @babel/env ] ] --standalone=isURLSearchParams | terser --compress --mangle | gzip-size",
+    "posttest": "nyc report --reporter=text-summary --reporter=lcov && browserify lib --global-transform [ babelify --presets [ @babel/env ] ] --standalone=isURLSearchParams | terser --compress --mangle | gzip-size",
     "prepublishOnly": "npm test && babel lib/ --out-dir=lib-es5/ --presets=@babel/env --source-maps",
     "test": "nyc --silent mocha test.js --bail --check-leaks"
   },
